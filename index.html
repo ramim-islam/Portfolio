@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saiful Islam Ramim — Software Engineer</title>
+  <meta name="description" content="Portfolio of Saiful Islam Ramim — Software Engineer specializing in Android, GPU-accelerated rendering pipelines and on-device ML integration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+</head>
+<body>
+
+  <!-- Decorative background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#hero" class="nav__logo">
+        <span class="nav__logo-mark">&lt;</span>Ramim<span class="nav__logo-mark">/&gt;</span>
+      </a>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#experience" class="nav__link">Experience</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#achievements" class="nav__link">Achievements</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn--outline btn--sm nav__cta">Hire Me</a>
+        <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero section" id="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__greeting reveal">
+            <span class="dot"></span> Hello, I'm
+          </p>
+          <h1 class="hero__title reveal">Saiful Islam <span class="grad-text">Ramim</span></h1>
+          <h2 class="hero__subtitle reveal">
+            I build <span class="typed" id="typed" data-words='["Android apps.","GPU pipelines.","on-device ML.","competitive solutions."]'></span><span class="cursor">|</span>
+          </h2>
+          <p class="hero__desc reveal">
+            Software Engineer with 2 years of experience in high-performance rendering pipelines
+            and on-device ML integration for apps with <strong>5M+ downloads</strong>.
+            Ready for the next engineering challenge.
+          </p>
+          <div class="hero__actions reveal">
+            <a href="#projects" class="btn btn--primary">View My Work</a>
+            <a href="#contact" class="btn btn--ghost">Get In Touch</a>
+          </div>
+          <ul class="hero__meta reveal">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+              <a href="mailto:ramimgc8@gmail.com">ramimgc8@gmail.com</a>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>
+              <a href="tel:+8801746778821">+880 1746 778821</a>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Dhaka, Bangladesh
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__side reveal">
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span class="cb cb--r"></span><span class="cb cb--y"></span><span class="cb cb--g"></span>
+              <span class="code-card__title">ramim.kt</span>
+            </div>
+            <pre class="code-card__body"><code><span class="c-kw">val</span> <span class="c-var">ramim</span> = <span class="c-fn">Developer</span> {
+    role    = <span class="c-str">"Software Engineer"</span>
+    focus   = <span class="c-str">"Android · OpenGL · ML"</span>
+    experience = <span class="c-num">2</span>.years
+    apps    = <span class="c-str">"5M+ downloads"</span>
+    rating  = <span class="c-num">4.4</span> stars
+    contests = <span class="c-str">"2× Asia-West Finalist"</span>
+    problemsSolved = <span class="c-num">2500</span>+
+}</code></pre>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <span class="stat__num" data-count="5" data-suffix="M+">0</span>
+              <span class="stat__label">App Downloads</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="2500" data-suffix="+">0</span>
+              <span class="stat__label">Problems Solved</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="300" data-suffix="+">0</span>
+              <span class="stat__label">Contests</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="2" data-suffix="×">0</span>
+              <span class="stat__label">ICPC Asia-West Finalist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll down">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m7-7-7 7-7-7"/></svg>
+      </a>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <p class="section__eyebrow reveal">01 · About</p>
+        <h2 class="section__title reveal">Who I Am</h2>
+        <div class="about__grid">
+          <p class="about__text reveal">
+            I'm a Software Engineer from Dhaka, Bangladesh, focused on pushing what mobile
+            hardware can do — engineering <strong>GPU-accelerated processing pipelines</strong> with
+            OpenGL, integrating <strong>on-device ML models</strong> for computer-vision products,
+            and building memory-aware systems that stay smooth on low-end devices.
+          </p>
+          <p class="about__text reveal">
+            I started as a competitive programmer — <strong>2× ICPC Asia-West
+            Continent Finalist</strong> with 2500+ problems solved — and that instinct for algorithms now
+            shows up in everything from optimal-move engines to Bayesian landmark mapping.
+            I'm looking forward to taking on new engineering challenges in the next chapter
+            of my career.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section" id="experience">
+      <div class="container">
+        <p class="section__eyebrow reveal">02 · Career</p>
+        <h2 class="section__title reveal">Experience</h2>
+
+        <div class="timeline">
+          <article class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="card timeline__card">
+              <div class="timeline__head">
+                <div>
+                  <h3 class="timeline__role">Android Developer</h3>
+                  <p class="timeline__company">Kite Games Studio</p>
+                </div>
+                <div class="timeline__meta">
+                  <span class="badge badge--now">Feb 2025 – Present</span>
+                  <span class="timeline__place">Mohakhali DOHS, Dhaka</span>
+                </div>
+              </div>
+              <ul class="timeline__list">
+                <li>Engineered <strong>GPU-accelerated processing pipelines</strong> using OpenGL across multiple Android applications</li>
+                <li>Integrated <strong>ML-based detection models</strong> with custom Bayesian mapping for improved computer-vision precision</li>
+                <li>Built a <strong>memory-aware state management</strong> system that adapts to device resource constraints for stability</li>
+                <li>Unified multiple standalone features into a single cohesive product, managing synchronization across rendering, ML inference and UI state</li>
+                <li>Contributed to apps rated <strong>4.4★ (100K+ downloads)</strong> and <strong>4.0★ (5M+ downloads)</strong></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="card timeline__card">
+              <div class="timeline__head">
+                <div>
+                  <h3 class="timeline__role">Unity Developer</h3>
+                  <p class="timeline__company">ConceptSoft</p>
+                </div>
+                <div class="timeline__meta">
+                  <span class="badge">Aug 2024 – Feb 2025</span>
+                  <span class="timeline__place">Sylhet, BD · Remote</span>
+                </div>
+              </div>
+              <ul class="timeline__list">
+                <li>Designed an <strong>optimal-move calculation algorithm</strong>, deepening strategy and boosting engagement</li>
+                <li>Refactored core codebase architecture, improving maintainability and development velocity</li>
+                <li>Proposed and conceptualized new features that shaped the product roadmap</li>
+                <li>Collaborated cross-functionally to deliver the product's first successful public release</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline__item reveal">
+            <div class="timeline__marker timeline__marker--edu" aria-hidden="true"></div>
+            <div class="card timeline__card">
+              <div class="timeline__head">
+                <div>
+                  <h3 class="timeline__role">B.Sc in Software Engineering</h3>
+                  <p class="timeline__company">Daffodil International University</p>
+                </div>
+                <div class="timeline__meta">
+                  <span class="badge">Jan 2020 – Feb 2024</span>
+                  <span class="timeline__place">CGPA 3.30 / 4.00</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <p class="section__eyebrow reveal">03 · Work</p>
+        <h2 class="section__title reveal">Projects at Kite Games Studio</h2>
+
+        <p class="projects__note reveal">
+          The products I've helped ship as an Android Developer at Kite Games Studio —
+          live on Google Play with a combined 5M+ downloads.
+        </p>
+
+        <div class="projects__grid">
+          <article class="card project reveal">
+            <div class="project__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10h-10V2z"/><path d="M12 2v10h10A10 10 0 0 0 12 2z" opacity=".4"/></svg>
+            </div>
+            <h3 class="project__title">Beauty Editor</h3>
+            <p class="project__context">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Company project · Kite Games Studio
+            </p>
+            <p class="project__desc">
+              Real-time makeup editor with GPU rendering and on-device ML — skin-tone blending,
+              Bayesian eyeshadow placement and a unified multi-feature "Glamup" mode.
+            </p>
+            <ul class="project__points">
+              <li>Real-time skin tone blending in OpenGL, driven by an ML-based skin detection model</li>
+              <li>Bayesian point-mapping on ML-detected facial landmarks for precise eyeshadow placement</li>
+              <li>Unified "Glamup" mode keeping ML inference and rendering in sync at scale</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">OpenGL</span>
+              <span class="tag">ML</span>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <div class="project__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8m0-8 3 3m-3-3-3 3" opacity=".5"/><path d="M8 21h8"/></svg>
+            </div>
+            <h3 class="project__title">Blur Photo</h3>
+            <p class="project__context">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Company project · Kite Games Studio
+            </p>
+            <p class="project__desc">
+              GPU-accelerated photo blurring with dynamic user-editable masking and a
+              memory-smart undo/redo history.
+            </p>
+            <ul class="project__points">
+              <li>Multiple GPU-accelerated blur effects with dynamic, user-editable masking</li>
+              <li>Dynamic texture rendering with real-time transform support across image sizes</li>
+              <li>Memory-aware undo/redo system that adapts history depth to available device memory</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">XML</span>
+              <span class="tag">OpenGL</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <p class="section__eyebrow reveal">04 · Honors</p>
+        <h2 class="section__title reveal">Competitive Programming</h2>
+
+        <div class="ach__grid">
+          <div class="card ach reveal">
+            <span class="ach__rank">2×</span>
+            <div>
+              <h3>ICPC Asia-West Continent Finalist</h3>
+              <p>2021 &amp; 2022 — also competed at the ACM ICPC Dhaka Regional both years</p>
+            </div>
+          </div>
+          <div class="card ach reveal">
+            <span class="ach__rank">1640</span>
+            <div>
+              <h3>Codeforces Expert</h3>
+              <p>Max rating 1640</p>
+            </div>
+          </div>
+          <div class="card ach reveal">
+            <span class="ach__rank">4★</span>
+            <div>
+              <h3>CodeChef</h3>
+              <p>Max rating 1815</p>
+            </div>
+          </div>
+          <div class="card ach reveal">
+            <span class="ach__rank">2500+</span>
+            <div>
+              <h3>DSA Problems Solved</h3>
+              <p>Across Codeforces, CodeChef &amp; more — plus 300+ onsite and online contests</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subsection__title reveal">Volunteering</h3>
+        <ul class="volunteer reveal">
+          <li>Problem Setter — Khulna Regional Inter-University Programming Contest</li>
+          <li>Authored &amp; tested 20+ problems for DIU Intra-University contests</li>
+          <li>Associate Judging Director — UTA Programming Contest &amp; DIU TAKE-OFF Programming Contest</li>
+          <li>Trainer — Regular Blue Division Class &amp; DIU Take-Off Advanced Camp on Data Structures &amp; Algorithms</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <p class="section__eyebrow reveal">05 · Toolbox</p>
+        <h2 class="section__title reveal">Technical Skills</h2>
+
+        <div class="skills__grid">
+          <div class="card skill-group reveal">
+            <h3 class="skill-group__title">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg>
+              Languages &amp; Frameworks
+            </h3>
+            <div class="tags tags--lg">
+              <span class="tag tag--hl">Kotlin</span>
+              <span class="tag tag--hl">Jetpack Compose</span>
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">Java</span>
+              <span class="tag">C/C++</span>
+              <span class="tag">OpenGL</span>
+            </div>
+          </div>
+          <div class="card skill-group reveal">
+            <h3 class="skill-group__title">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              Dev Tools
+            </h3>
+            <div class="tags tags--lg">
+              <span class="tag">Android Studio</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Git</span>
+              <span class="tag">SourceTree</span>
+              <span class="tag">Linux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section--contact" id="contact">
+      <div class="container contact__inner">
+        <p class="section__eyebrow reveal">06 · Say hello</p>
+        <h2 class="section__title reveal">Let's Build Something<br /><span class="grad-text">Great Together</span></h2>
+        <p class="contact__desc reveal">
+          I'm open to new engineering challenges and opportunities. Reach out — my inbox is always open.
+        </p>
+        <div class="contact__actions reveal">
+          <a href="mailto:ramimgc8@gmail.com" class="btn btn--primary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+            Email Me
+          </a>
+          <a href="https://github.com/r4m1m" target="_blank" rel="noopener" class="btn btn--ghost">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/r4m1m" target="_blank" rel="noopener" class="btn btn--ghost">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+            LinkedIn
+          </a>
+          <a href="tel:+8801746778821" class="btn btn--ghost">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>
+            Call
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Saiful Islam Ramim · Dhaka, Bangladesh</p>
+      <p class="footer__note">Built with plain HTML, CSS &amp; JS</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
