@@ -1,273 +1,488 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saiful Islam Ramim — Android Engineer</title>
-  <meta name="description" content="Saiful Islam Ramim — Android Engineer working on OpenGL rendering, MediaCodec video pipelines and on-device ML for photo and video editing apps with 10M+ downloads." />
+  <meta name="description" content="Portfolio of Saiful Islam Ramim — Android Engineer working on OpenGL rendering, MediaCodec video pipelines and on-device ML for photo and video editing apps with 10M+ downloads." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0b10'/><path d='M22 70 C40 70 40 30 50 30 S60 70 78 70' stroke='%2339ff88' stroke-width='9' fill='none' stroke-linecap='round'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
 </head>
 <body>
-  <!-- Full-screen fragment shader (falls back to a CSS gradient without WebGL) -->
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="scanlines" aria-hidden="true"></div>
 
-  <!-- ===== HUD: fixed top bar, like a render viewport overlay ===== -->
-  <header class="hud">
-    <a href="#frame-00" class="hud__id"><span class="rec"></span>RAMIM<span class="dim">.gl</span></a>
-    <nav class="hud__nav" aria-label="Sections">
-      <a href="#frame-01">01 Pass</a>
-      <a href="#frame-02">02 Timeline</a>
-      <a href="#frame-03">03 Renders</a>
-      <a href="#frame-04">04 Shaders</a>
-      <a href="#frame-05">05 Benchmarks</a>
-      <a href="#frame-06">06 Export</a>
+  <!-- Decorative background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#hero" class="nav__logo">
+        <span class="nav__logo-mark">&lt;</span>Ramim<span class="nav__logo-mark">/&gt;</span>
+      </a>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#experience" class="nav__link">Experience</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#achievements" class="nav__link">Achievements</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn--outline btn--sm nav__cta">Hire Me</a>
+        <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
-    <div class="hud__stats mono" aria-hidden="true">
-      <span>FPS <b id="fps">60</b></span>
-      <span>FRAME <b id="frameNo">0000</b></span>
-    </div>
   </header>
 
   <main>
-    <!-- ===== 00 · HERO ===== -->
-    <section class="frame hero" id="frame-00">
-      <div class="hero__inner">
-        <p class="tag mono">// android engineer · dhaka, bangladesh</p>
-        <h1 class="hero__name">
-          <span class="glitch" data-text="Saiful Islam">Saiful Islam</span>
-          <span class="glitch glitch--accent" data-text="Ramim">Ramim</span>
-        </h1>
-        <p class="hero__lead">
-          I write the parts of Android apps that have to run at <em>60 frames a second</em>:
-          OpenGL ES pipelines, MediaCodec video, and on-device ML, kept smooth on low-end phones.
-        </p>
-        <div class="hero__cta">
-          <a href="#frame-03" class="btn btn--solid">View renders</a>
-          <a href="mailto:ramimgc8@gmail.com" class="btn btn--line">ramimgc8@gmail.com</a>
+    <!-- ================= HERO ================= -->
+    <section class="hero section" id="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__greeting reveal">
+            <span class="dot"></span> Hello, I'm
+          </p>
+          <h1 class="hero__title reveal">Saiful Islam <span class="grad-text">Ramim</span></h1>
+          <h2 class="hero__subtitle reveal">
+            I build <span class="typed" id="typed" data-words='["Android apps.","GPU pipelines.","real-time video effects.","on-device ML."]'></span><span class="cursor">|</span>
+          </h2>
+          <p class="hero__desc reveal">
+            Android Engineer with 2 years of experience on photo and video editing apps, including one with
+            <strong>10M+ downloads</strong>. I work on the parts that have to be fast: OpenGL rendering,
+            MediaCodec video pipelines, on-device ML, and keeping things smooth on low-end phones.
+          </p>
+          <div class="hero__actions reveal">
+            <a href="#projects" class="btn btn--primary">View My Work</a>
+            <a href="#contact" class="btn btn--ghost">Get In Touch</a>
+          </div>
+          <ul class="hero__meta reveal">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+              <a href="mailto:ramimgc8@gmail.com">ramimgc8@gmail.com</a>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>
+              <a href="tel:+8801746778821">+880 1746 778821</a>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Dhaka, Bangladesh
+            </li>
+          </ul>
         </div>
-        <ul class="hero__readout mono">
-          <li><span>apps.downloads</span><b>10M+</b></li>
-          <li><span>icpc.asia_west</span><b>2× finalist</b></li>
-          <li><span>problems.solved</span><b>2500+</b></li>
-          <li><span>uniform.u_mouse</span><b id="mouseRead">0.00, 0.00</b></li>
+
+        <div class="hero__side reveal">
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span class="cb cb--r"></span><span class="cb cb--y"></span><span class="cb cb--g"></span>
+              <span class="code-card__title">ramim.kt</span>
+            </div>
+            <pre class="code-card__body"><code><span class="c-kw">val</span> <span class="c-var">ramim</span> = <span class="c-fn">Developer</span> {
+    role    = <span class="c-str">"Associate Software Engineer"</span>
+    focus   = <span class="c-str">"Android · OpenGL · Video · ML"</span>
+    stack   = <span class="c-str">"Kotlin · Compose · Coroutines"</span>
+    experience = <span class="c-num">2</span>.years
+    apps    = <span class="c-str">"10M+ downloads"</span>
+    contests = <span class="c-str">"2× ICPC Asia-West Finalist"</span>
+    problemsSolved = <span class="c-num">2500</span>+
+}</code></pre>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <span class="stat__num" data-count="10" data-suffix="M+">0</span>
+              <span class="stat__label">App Downloads</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="2500" data-suffix="+">0</span>
+              <span class="stat__label">Problems Solved</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="300" data-suffix="+">0</span>
+              <span class="stat__label">Contests</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="2" data-suffix="×">0</span>
+              <span class="stat__label">ICPC Asia-West Finalist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll down">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m7-7-7 7-7-7"/></svg>
+      </a>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <p class="section__eyebrow reveal">01 · About</p>
+        <h2 class="section__title reveal">Who I Am</h2>
+        <div class="about__grid">
+          <p class="about__text reveal">
+            I'm an Android Engineer from Dhaka, Bangladesh, working on photo and video editing apps used by
+            millions. I build <strong>OpenGL ES rendering pipelines</strong>, <strong>MediaCodec video
+            pipelines</strong> and <strong>on-device ML</strong> features, and I care about keeping them smooth
+            on low-end phones. Recently I made an AI video effect run in real time during playback, with the
+            decoder and the ML model running in parallel and connected by Coroutine Channels.
+          </p>
+          <p class="about__text reveal">
+            I started as a competitive programmer: a <strong>2× ICPC Asia-West Continent Finalist</strong> and
+            Codeforces Expert with 2500+ problems solved. That habit of breaking hard problems down shows up in
+            my work, from optimal-move algorithms to Bézier curve fitting on face landmarks. I also contribute
+            to backend work with NestJS and PostgreSQL.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section" id="experience">
+      <div class="container">
+        <p class="section__eyebrow reveal">02 · Career</p>
+        <h2 class="section__title reveal">Experience</h2>
+
+        <div class="timeline">
+          <article class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="card timeline__card">
+              <div class="timeline__head">
+                <div>
+                  <h3 class="timeline__role">Associate Software Engineer (Android)</h3>
+                  <p class="timeline__company">Kite Games Studio · promoted from Junior Software Engineer (Feb 2025 – Feb 2026)</p>
+                </div>
+                <div class="timeline__meta">
+                  <span class="badge badge--now">Feb 2025 – Present</span>
+                  <span class="timeline__place">Mohakhali DOHS, Dhaka</span>
+                </div>
+              </div>
+              <ul class="timeline__list">
+                <li>Built <strong>OpenGL image-processing pipelines</strong> and integrated <strong>on-device ML models</strong> (face landmarks, skin and person segmentation) into real-time effects across the studio's apps</li>
+                <li>Made AI video effects run <strong>in real time</strong> by running segmentation in parallel with MediaCodec decoding, connected by Coroutine Channels</li>
+                <li>Wrote a state management layer that <strong>cuts back memory use on low-RAM phones</strong> so the apps stay stable</li>
+                <li>Worked on apps with <strong>10M+</strong>, <strong>5M+</strong> and <strong>100K+</strong> downloads</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="card timeline__card">
+              <div class="timeline__head">
+                <div>
+                  <h3 class="timeline__role">Unity Developer</h3>
+                  <p class="timeline__company">ConceptSoft</p>
+                </div>
+                <div class="timeline__meta">
+                  <span class="badge">Aug 2024 – Feb 2025</span>
+                  <span class="timeline__place">Sylhet, BD · Remote</span>
+                </div>
+              </div>
+              <ul class="timeline__list">
+                <li>Wrote the <strong>optimal-move algorithm</strong> for <a href="https://play.google.com/store/apps/details?id=com.ConceptSoft.connecting_dots" target="_blank" rel="noopener">Connecting Dots</a>, a strategy game</li>
+                <li>Restructured the core codebase so the team could work in it more easily</li>
+                <li>Helped ship the game's first public release</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline__item reveal">
+            <div class="timeline__marker timeline__marker--edu" aria-hidden="true"></div>
+            <div class="card timeline__card">
+              <div class="timeline__head">
+                <div>
+                  <h3 class="timeline__role">B.Sc in Software Engineering</h3>
+                  <p class="timeline__company">Daffodil International University</p>
+                </div>
+                <div class="timeline__meta">
+                  <span class="badge">Jan 2020 – Feb 2024</span>
+                  <span class="timeline__place">CGPA 3.30 / 4.00</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <p class="section__eyebrow reveal">03 · Work</p>
+        <h2 class="section__title reveal">Projects</h2>
+
+        <p class="projects__note reveal">
+          Apps I've built features for at Kite Games Studio, live on Google Play with 15M+ combined
+          downloads, plus a backend project I contribute to.
+        </p>
+
+        <div class="projects__grid">
+          <article class="card project reveal">
+            <div class="project__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/></svg>
+            </div>
+            <h3 class="project__title"><a href="https://play.google.com/store/apps/details?id=kgs.com.addmusictovideos" target="_blank" rel="noopener">Add Music to Video &amp; AI Editor</a></h3>
+            <p class="project__context">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Company project · Kite Games Studio · 10M+ downloads
+            </p>
+            <p class="project__desc">
+              Video editor with music, speed ramps and real-time AI effects.
+            </p>
+            <ul class="project__points">
+              <li>CapCut-style <strong>speed curve editor</strong> with Hermite splines for smooth speed ramps</li>
+              <li><strong>On-device person segmentation</strong> (MNN) running in parallel with MediaCodec decoding via Coroutine Channels, so effects apply in real time</li>
+              <li>Unit and instrumented tests, benchmarks and native vs Kotlin equivalence checks</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Kotlin</span>
+              <span class="tag">OpenGL ES</span>
+              <span class="tag">MediaCodec</span>
+              <span class="tag">C++/JNI</span>
+              <span class="tag">MNN</span>
+            </div>
+          </article>
+          <article class="card project reveal">
+            <div class="project__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8m0-8 3 3m-3-3-3 3" opacity=".5"/><path d="M8 21h8"/></svg>
+            </div>
+            <h3 class="project__title"><a href="https://play.google.com/store/apps/details?id=com.kitegames.blur.photo" target="_blank" rel="noopener">Blur Photo Editor &amp; Auto Blur</a></h3>
+            <p class="project__context">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Company project · Kite Games Studio · 5M+ downloads
+            </p>
+            <p class="project__desc">
+              GPU-accelerated photo blurring with paintable masks and memory-smart undo/redo.
+            </p>
+            <ul class="project__points">
+              <li>Several <strong>GPU blur effects</strong> with masks that users can paint and edit</li>
+              <li>Textures that can be moved, scaled and rotated in real time at any image size</li>
+              <li>Undo/redo for mask edits that adapts its history depth to available memory</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">XML</span>
+              <span class="tag">OpenGL ES</span>
+              <span class="tag">Hilt</span>
+            </div>
+          </article>
+          <article class="card project reveal">
+            <div class="project__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10h-10V2z"/><path d="M12 2v10h10A10 10 0 0 0 12 2z" opacity=".4"/></svg>
+            </div>
+            <h3 class="project__title"><a href="https://play.google.com/store/apps/details?id=com.app.beautyeditor" target="_blank" rel="noopener">Beauty Editor</a></h3>
+            <p class="project__context">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Company project · Kite Games Studio · 100K+ downloads
+            </p>
+            <p class="project__desc">
+              Real-time makeup editor built on GPU rendering and on-device ML.
+            </p>
+            <ul class="project__points">
+              <li>Real-time skin tone blending <strong>with OpenGL</strong>, guided by an ML skin detection model, with soft mask edges</li>
+              <li>Precise eyeshadow placement by fitting <strong>Bézier curves</strong> to detected face landmarks</li>
+              <li>“Glamup” mode merging several features with rendering, ML and UI kept in sync</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">OpenGL ES</span>
+              <span class="tag">On-device ML</span>
+            </div>
+          </article>
+          <article class="card project reveal">
+            <div class="project__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></svg>
+            </div>
+            <h3 class="project__title"><a href="https://costman.davincibd.com/" target="_blank" rel="noopener">CostMan</a></h3>
+            <p class="project__context">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Contributor · multi-tenant SaaS
+            </p>
+            <p class="project__desc">
+              Cost-estimating platform for construction and interior firms.
+            </p>
+            <ul class="project__points">
+              <li>Contributed tenant onboarding by invitation: invite emails via Resend, hashed one-time tokens and an atomic accept step that creates the workspace and signs the user in</li>
+              <li>Set up <strong>CI/CD with GitHub Actions</strong> that runs tests and deploys on merge</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">NestJS</span>
+              <span class="tag">Prisma</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">Docker</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <p class="section__eyebrow reveal">04 · Honors</p>
+        <h2 class="section__title reveal">Competitive Programming</h2>
+
+        <div class="ach__grid">
+          <div class="card ach reveal">
+            <span class="ach__rank">2×</span>
+            <div>
+              <h3>ICPC Asia-West Continent Finalist</h3>
+              <p>2021 &amp; 2022 — also competed at the ACM ICPC Dhaka Regional both years</p>
+            </div>
+          </div>
+          <div class="card ach reveal">
+            <span class="ach__rank">1640</span>
+            <div>
+              <h3>Codeforces Expert</h3>
+              <p>Max rating 1640</p>
+            </div>
+          </div>
+          <div class="card ach reveal">
+            <span class="ach__rank">4★</span>
+            <div>
+              <h3>CodeChef</h3>
+              <p>Max rating 1815</p>
+            </div>
+          </div>
+          <div class="card ach reveal">
+            <span class="ach__rank">2500+</span>
+            <div>
+              <h3>DSA Problems Solved</h3>
+              <p>Across Codeforces, CodeChef &amp; more — plus 300+ onsite and online contests</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subsection__title reveal">Volunteering</h3>
+        <ul class="volunteer reveal">
+          <li>Problem Setter — Khulna Regional Inter-University Programming Contest</li>
+          <li>Authored &amp; tested 20+ problems for DIU Intra-University contests</li>
+          <li>Associate Judging Director — UTA Programming Contest &amp; DIU TAKE-OFF Programming Contest</li>
+          <li>Trainer — Regular Blue Division Class &amp; DIU Take-Off Advanced Camp on Data Structures &amp; Algorithms</li>
         </ul>
       </div>
-      <p class="hint mono">move your cursor — the background is a live fragment shader</p>
     </section>
 
-    <!-- ===== 01 · ABOUT ===== -->
-    <section class="frame" id="frame-01">
-      <header class="frame__head">
-        <span class="frame__no mono">PASS 01</span>
-        <h2>Render pass: <span class="accent">who I am</span></h2>
-      </header>
-      <div class="about panel">
-        <p>
-          I'm an Associate Software Engineer at <b>Kite Games Studio</b>, building photo and video editing apps
-          used by millions. My day is shaders, decoders, and frame budgets: making an AI video effect run
-          <b>in real time</b> by running the segmentation model in parallel with MediaCodec, connected by
-          Coroutine Channels.
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <p class="section__eyebrow reveal">05 · Toolbox</p>
+        <h2 class="section__title reveal">Technical Skills</h2>
+
+        <div class="skills__grid">
+          <div class="card skill-group reveal">
+            <h3 class="skill-group__title">Languages</h3>
+            <div class="tags tags--lg">
+              <span class="tag tag--hl">Kotlin</span>
+              <span class="tag">Java</span>
+              <span class="tag">C/C++</span>
+              <span class="tag">C#</span>
+              <span class="tag">Python</span>
+            </div>
+          </div>
+          <div class="card skill-group reveal">
+            <h3 class="skill-group__title">Android</h3>
+            <div class="tags tags--lg">
+              <span class="tag tag--hl">Jetpack Compose</span>
+              <span class="tag">XML</span>
+              <span class="tag">ViewModel</span>
+              <span class="tag">LiveData</span>
+              <span class="tag">Navigation</span>
+              <span class="tag">Lifecycle</span>
+              <span class="tag">Hilt</span>
+              <span class="tag tag--hl">Coroutines</span>
+              <span class="tag">Flow</span>
+              <span class="tag">Channels</span>
+              <span class="tag">Structured Concurrency</span>
+            </div>
+          </div>
+          <div class="card skill-group reveal">
+            <h3 class="skill-group__title">Graphics &amp; Media</h3>
+            <div class="tags tags--lg">
+              <span class="tag tag--hl">OpenGL ES</span>
+              <span class="tag tag--hl">MediaCodec</span>
+              <span class="tag">NDK/JNI</span>
+              <span class="tag">MNN (on-device ML)</span>
+              <span class="tag">Unity</span>
+            </div>
+          </div>
+          <div class="card skill-group reveal">
+            <h3 class="skill-group__title">Backend &amp; Web</h3>
+            <div class="tags tags--lg">
+              <span class="tag">NestJS</span>
+              <span class="tag">Prisma</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Next.js</span>
+            </div>
+          </div>
+          <div class="card skill-group reveal">
+            <h3 class="skill-group__title">Tools</h3>
+            <div class="tags tags--lg">
+              <span class="tag">Android Studio</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">JUnit</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Git (Git Flow)</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">Linux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section--contact" id="contact">
+      <div class="container contact__inner">
+        <p class="section__eyebrow reveal">06 · Say hello</p>
+        <h2 class="section__title reveal">Let's Build Something<br /><span class="grad-text">Great Together</span></h2>
+        <p class="contact__desc reveal">
+          I'm open to new engineering challenges and opportunities. Reach out — my inbox is always open.
         </p>
-        <p>
-          Before that, competitive programming: <b>2× ICPC Asia-West finalist</b>, Codeforces Expert.
-          It's why I enjoy problems like fitting Bézier curves to face landmarks or writing an optimal-move
-          algorithm. I also contribute to backend work with NestJS and PostgreSQL.
-        </p>
-      </div>
-    </section>
-
-    <!-- ===== 02 · EXPERIENCE AS A VIDEO TIMELINE ===== -->
-    <section class="frame" id="frame-02">
-      <header class="frame__head">
-        <span class="frame__no mono">PASS 02</span>
-        <h2>Timeline <span class="accent">2024 → now</span></h2>
-      </header>
-
-      <div class="timeline panel">
-        <div class="timeline__ruler mono" aria-hidden="true">
-          <span style="--at:0">AUG 24</span><span style="--at:21.4">FEB 25</span><span style="--at:64.3">FEB 26</span><span style="--at:100">NOW</span>
-        </div>
-        <div class="timeline__track">
-          <div class="clip clip--unity" style="--from:0;--to:21.4">ConceptSoft</div>
-          <div class="clip clip--junior" style="--from:21.4;--to:64.3">Junior SE</div>
-          <div class="clip clip--assoc" style="--from:64.3;--to:100">Associate SE</div>
-          <div class="playhead" aria-hidden="true"></div>
-        </div>
-
-        <div class="roles">
-          <article class="role">
-            <div class="role__meta mono"><span class="chip chip--live">● LIVE</span>Feb 2025 — present · Mohakhali DOHS, Dhaka</div>
-            <h3>Associate Software Engineer (Android) <span class="dim">· Kite Games Studio</span></h3>
-            <p class="role__sub mono">promoted from Junior Software Engineer · Feb 2025 – Feb 2026</p>
-            <ul>
-              <li>Built <b>OpenGL image-processing pipelines</b> and integrated <b>on-device ML models</b> (face landmarks, skin and person segmentation) into real-time effects across the studio's apps</li>
-              <li>Made AI video effects run <b>in real time</b>: segmentation runs in parallel with MediaCodec decoding, connected by Coroutine Channels</li>
-              <li>Wrote a state management layer that <b>cuts back memory use on low-RAM phones</b> so the apps stay stable</li>
-            </ul>
-          </article>
-          <article class="role">
-            <div class="role__meta mono"><span class="chip">REMOTE</span>Aug 2024 — Feb 2025 · Sylhet, BD</div>
-            <h3>Unity Developer <span class="dim">· ConceptSoft</span></h3>
-            <ul>
-              <li>Wrote the <b>optimal-move algorithm</b> for <a href="https://play.google.com/store/apps/details?id=com.ConceptSoft.connecting_dots" target="_blank" rel="noopener">Connecting Dots</a>, a strategy game</li>
-              <li>Restructured the core codebase so the team could work in it more easily</li>
-              <li>Helped ship the game's first public release</li>
-            </ul>
-          </article>
-          <article class="role role--edu">
-            <div class="role__meta mono"><span class="chip">EDU</span>Jan 2020 — Feb 2024 · CGPA 3.30 / 4.00</div>
-            <h3>B.Sc. in Software Engineering <span class="dim">· Daffodil International University</span></h3>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 03 · PROJECTS AS RENDERS ===== -->
-    <section class="frame" id="frame-03">
-      <header class="frame__head">
-        <span class="frame__no mono">PASS 03</span>
-        <h2>Renders <span class="accent">shipped to Google Play</span></h2>
-      </header>
-
-      <div class="renders">
-        <article class="render panel">
-          <div class="render__view render__view--seg" aria-hidden="true"><canvas class="mini" data-effect="seg"></canvas><span class="render__label mono">segmentation.mask</span></div>
-          <div class="render__body">
-            <p class="render__meta mono">KITE GAMES STUDIO · <b>10M+</b> DOWNLOADS</p>
-            <h3><a href="https://play.google.com/store/apps/details?id=kgs.com.addmusictovideos" target="_blank" rel="noopener">Add Music to Video &amp; AI Editor ↗</a></h3>
-            <ul>
-              <li>CapCut-style <b>speed curve editor</b> with Hermite splines (try it below)</li>
-              <li><b>On-device person segmentation</b> (MNN) in parallel with MediaCodec via Coroutine Channels, so effects apply in real time</li>
-              <li>Unit and instrumented tests, benchmarks, native vs Kotlin equivalence checks</li>
-            </ul>
-            <p class="stack mono">Kotlin · OpenGL ES · MediaCodec · C++/JNI · MNN</p>
-          </div>
-        </article>
-
-        <article class="render panel">
-          <div class="render__view" aria-hidden="true"><canvas class="mini" data-effect="blur"></canvas><span class="render__label mono">gaussian.blur × mask</span></div>
-          <div class="render__body">
-            <p class="render__meta mono">KITE GAMES STUDIO · <b>5M+</b> DOWNLOADS</p>
-            <h3><a href="https://play.google.com/store/apps/details?id=com.kitegames.blur.photo" target="_blank" rel="noopener">Blur Photo Editor &amp; Auto Blur ↗</a></h3>
-            <ul>
-              <li>Several <b>GPU blur effects</b> with masks users can paint and edit</li>
-              <li>Textures moved, scaled and rotated in real time at any image size</li>
-              <li>Undo/redo that adapts its history depth to available memory</li>
-            </ul>
-            <p class="stack mono">Jetpack Compose · XML · OpenGL ES · Hilt</p>
-          </div>
-        </article>
-
-        <article class="render panel">
-          <div class="render__view" aria-hidden="true"><canvas class="mini" data-effect="skin"></canvas><span class="render__label mono">bezier.landmarks</span></div>
-          <div class="render__body">
-            <p class="render__meta mono">KITE GAMES STUDIO · <b>100K+</b> DOWNLOADS</p>
-            <h3><a href="https://play.google.com/store/apps/details?id=com.app.beautyeditor" target="_blank" rel="noopener">Beauty Editor ↗</a></h3>
-            <ul>
-              <li>Real-time skin tone blending <b>with OpenGL</b>, guided by an ML skin model, soft mask edges</li>
-              <li>Eyeshadow placed by fitting <b>Bézier curves</b> to detected face landmarks</li>
-              <li>"Glamup" mode: several effects at once with rendering, ML and UI in sync</li>
-            </ul>
-            <p class="stack mono">Jetpack Compose · OpenGL ES · On-device ML</p>
-          </div>
-        </article>
-
-        <article class="render panel">
-          <div class="render__view" aria-hidden="true"><canvas class="mini" data-effect="grid"></canvas><span class="render__label mono">tenant.graph</span></div>
-          <div class="render__body">
-            <p class="render__meta mono">CONTRIBUTOR · MULTI-TENANT SAAS</p>
-            <h3><a href="https://costman.davincibd.com/" target="_blank" rel="noopener">CostMan ↗</a></h3>
-            <ul>
-              <li>Tenant onboarding by invitation: invite emails via Resend, hashed one-time tokens, atomic accept that creates the workspace and signs the user in</li>
-              <li><b>CI/CD with GitHub Actions</b> that runs tests and deploys on merge</li>
-            </ul>
-            <p class="stack mono">NestJS · Prisma · PostgreSQL · Next.js · Docker</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== 04 · INTERACTIVE SPEED CURVE + SKILLS ===== -->
-    <section class="frame" id="frame-04">
-      <header class="frame__head">
-        <span class="frame__no mono">PASS 04</span>
-        <h2>Shaders &amp; tools <span class="accent">in the pipeline</span></h2>
-      </header>
-
-      <div class="curve panel">
-        <div class="curve__head">
-          <h3>Speed curve <span class="dim mono">· drag the points</span></h3>
-          <p class="mono dim">Hermite interpolation, same idea as the editor I shipped</p>
-        </div>
-        <svg id="curve" viewBox="0 0 600 220" role="img" aria-label="Interactive speed curve with draggable points">
-          <defs>
-            <linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#39ff88"/><stop offset="1" stop-color="#d6ff4a"/></linearGradient>
-          </defs>
-          <g class="curve__grid"></g>
-          <path id="curvePath" fill="none" stroke="url(#cg)" stroke-width="3" />
-          <g id="curvePts"></g>
-        </svg>
-        <p class="curve__readout mono">duration × <b id="speedOut">1.00</b></p>
-      </div>
-
-      <div class="skills">
-        <div class="skill panel"><h4 class="mono">// languages</h4><p>Kotlin <span class="dim">(Coroutines, Flow, Channels, structured concurrency)</span>, Java, C/C++, C#, Python</p></div>
-        <div class="skill panel"><h4 class="mono">// android</h4><p>Jetpack Compose, XML, ViewModel, LiveData, Navigation, Lifecycle, Hilt</p></div>
-        <div class="skill panel"><h4 class="mono">// graphics &amp; media</h4><p>OpenGL ES, MediaCodec, NDK/JNI, MNN (on-device ML), Unity</p></div>
-        <div class="skill panel"><h4 class="mono">// backend &amp; web</h4><p>NestJS, Prisma, PostgreSQL, Next.js</p></div>
-        <div class="skill panel"><h4 class="mono">// tools</h4><p>Android Studio, Firebase, JUnit, Docker, Git (Git Flow), GitHub Actions, Linux</p></div>
-      </div>
-    </section>
-
-    <!-- ===== 05 · COMPETITIVE PROGRAMMING AS BENCHMARKS ===== -->
-    <section class="frame" id="frame-05">
-      <header class="frame__head">
-        <span class="frame__no mono">PASS 05</span>
-        <h2>Benchmarks <span class="accent">competitive programming</span></h2>
-      </header>
-      <div class="bench">
-        <div class="metric panel"><b class="metric__num">2×</b><span>ICPC Asia-West Continent Finalist<br/><i class="dim">2021, 2022</i></span></div>
-        <div class="metric panel"><b class="metric__num" data-count="1640">1640</b><span><a href="https://codeforces.com/profile/r4m1m" target="_blank" rel="noopener">Codeforces Expert ↗</a><br/><i class="dim">max rating</i></span></div>
-        <div class="metric panel"><b class="metric__num" data-count="1815">1815</b><span><a href="https://www.codechef.com/users/n3wb13" target="_blank" rel="noopener">CodeChef 4★ ↗</a><br/><i class="dim">max rating</i></span></div>
-        <div class="metric panel"><b class="metric__num" data-count="2500" data-suffix="+">2500+</b><span>problems solved<br/><i class="dim">300+ contests</i></span></div>
-      </div>
-      <p class="bench__extra panel">
-        <b>Problem Setter</b> at Khulna Regional IUPC and DIU contests (20+ problems) ·
-        <b>Associate Judging Director</b> for UTA and DIU TAKE-OFF · <b>DSA Trainer</b> at DIU
-      </p>
-    </section>
-
-    <!-- ===== 06 · CONTACT AS EXPORT ===== -->
-    <section class="frame export" id="frame-06">
-      <header class="frame__head">
-        <span class="frame__no mono">PASS 06</span>
-        <h2>Export <span class="accent">let's build something</span></h2>
-      </header>
-      <div class="export__box panel">
-        <p class="mono dim">$ ./export --to your-team --format android-engineer</p>
-        <div class="export__bar"><span id="exportFill"></span></div>
-        <p class="export__msg">Open to Android roles: remote, relocation, or on-site in Dhaka.</p>
-        <div class="export__links">
-          <a class="btn btn--solid" href="mailto:ramimgc8@gmail.com">Email me</a>
-          <a class="btn btn--line" href="https://www.linkedin.com/in/r4m1m/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn--line" href="https://github.com/ramim-islam" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn--line" href="tel:+8801746778821">+880 1746-778821</a>
+        <div class="contact__actions reveal">
+          <a href="mailto:ramimgc8@gmail.com" class="btn btn--primary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+            Email Me
+          </a>
+          <a href="https://github.com/ramim-islam" target="_blank" rel="noopener" class="btn btn--ghost">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/r4m1m" target="_blank" rel="noopener" class="btn btn--ghost">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+            LinkedIn
+          </a>
+          <a href="tel:+8801746778821" class="btn btn--ghost">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>
+            Call
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="foot mono">
-    <span>© <span id="year"></span> Saiful Islam Ramim</span>
-    <span class="dim">rendered with raw WebGL · no frameworks</span>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Saiful Islam Ramim · Dhaka, Bangladesh</p>
+      <p class="footer__note">Built with plain HTML, CSS &amp; JS</p>
+    </div>
   </footer>
 
-  <script src="js/shader.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
