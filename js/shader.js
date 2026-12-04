@@ -32,10 +32,23 @@
       vec2 q = vec2(fbm(p + t), fbm(p - t + 3.1));
       vec2 r = vec2(fbm(p + 3.0*q + vec2(1.7, 9.2) + 0.15*u_time), fbm(p + 3.0*q + vec2(8.3, 2.8) - 0.12*u_time));
       float f = fbm(p + 2.5*r + 0.6/(d+0.6));
-      vec3 cyan = vec3(0.0, 0.94, 1.0), pink = vec3(1.0, 0.24, 0.73), deep = vec3(0.03, 0.03, 0.06);
+      vec3 cyan = vec3(0.22, 1.0, 0.53), pink = vec3(0.0, 0.76, 0.66), deep = vec3(0.01, 0.03, 0.02);
       vec3 col = mix(deep, cyan*0.55, smoothstep(0.35, 0.95, f));
       col = mix(col, pink*0.55, smoothstep(0.55, 1.0, r.x) * 0.8);
       col += cyan * 0.18 * exp(-d*2.4);                       // cursor glow
+      // digital rain: falling glyph columns
+      float cols = 90.0;
+      float cx = floor(uv.x * cols);
+      float speed = 0.15 + 0.35*hash(vec2(cx, 1.0));
+      float head = fract(hash(vec2(cx, 7.0)) - u_time*speed*0.25);
+      float y = 1.0 - uv.y;
+      float trail = fract(y - head);
+      float drop = smoothstep(0.35, 0.0, trail) * step(0.55, hash(vec2(cx, 3.0)));
+      vec2 cell = vec2(cx, floor(y*60.0));
+      float glyph = step(0.45, hash(cell + floor(u_time*6.0*hash(vec2(cx,9.0)))));
+      float inCol = step(0.2, fract(uv.x*cols)) * step(fract(uv.x*cols), 0.8);
+      col += cyan * drop * glyph * inCol * 0.35;
+      col += vec3(0.85,1.0,0.9) * smoothstep(0.02, 0.0, trail) * step(0.55, hash(vec2(cx,3.0))) * glyph * inCol * 0.5;
       col *= 0.55 + 0.45*smoothstep(1.2, 0.2, length(uv-0.5)); // vignette
       gl_FragColor = vec4(col * 0.75, 1.0);
     }`;
@@ -51,12 +64,12 @@
         float body = smoothstep(0.24, 0.22, length(c*vec2(1.6,0.9)));
         float head = smoothstep(0.10, 0.09, length(c - vec2(0.0, 0.36)));
         float mask = max(body, head);
-        vec3 frame = mix(vec3(0.05,0.07,0.12), vec3(0.15,0.12,0.28), fbm(uv*5.0 + u_time*0.2));
-        vec3 col = mix(frame*0.6, vec3(0.0,0.94,1.0)*0.85, mask);
+        vec3 frame = mix(vec3(0.05,0.07,0.12), vec3(0.05,0.18,0.1), fbm(uv*5.0 + u_time*0.2));
+        vec3 col = mix(frame*0.6, vec3(0.22,1.0,0.53)*0.85, mask);
         float edge = mask*(1.0-mask)*4.0;
-        col += vec3(0.72,1.0,0.24) * edge;
+        col += vec3(0.84,1.0,0.29) * edge;
         float scan = step(0.985, fract(uv.y*1.0 - u_time*0.35));
-        col += vec3(0.72,1.0,0.24)*scan*0.6;
+        col += vec3(0.84,1.0,0.29)*scan*0.6;
         gl_FragColor = vec4(col,1.0);
       }`,
     // blur strength driven by a moving circular mask
@@ -69,9 +82,9 @@
         float sharp = step(0.5, fract(a.x*8.0)) * step(0.5, fract(a.y*5.0)) + 0.2*noise(a*30.0);
         float soft = fbm(a*2.0 + u_time*0.1);
         float v = mix(soft, sharp, m);
-        vec3 col = mix(vec3(0.12,0.05,0.2), vec3(1.0,0.24,0.73), v*0.8);
-        col = mix(col, vec3(0.0,0.94,1.0)*v, m*0.5);
-        col += vec3(0.72,1.0,0.24) * smoothstep(0.02,0.0, abs(length(a-ctr)-0.25)) * 0.8;
+        vec3 col = mix(vec3(0.02,0.1,0.06), vec3(0.0,0.76,0.66), v*0.8);
+        col = mix(col, vec3(0.22,1.0,0.53)*v, m*0.5);
+        col += vec3(0.84,1.0,0.29) * smoothstep(0.02,0.0, abs(length(a-ctr)-0.25)) * 0.8;
         gl_FragColor = vec4(col,1.0);
       }`,
     // Bezier curve hugging landmark points (eyeshadow idea)
@@ -87,10 +100,10 @@
         for (int i=0;i<40;i++){ float t=float(i)/39.0; d=min(d, length(p-bez(A,B,C,t))); }
         vec3 skin = mix(vec3(0.38,0.24,0.22), vec3(0.62,0.42,0.36), fbm(p*4.0));
         vec3 col = skin*0.5;
-        col = mix(col, vec3(1.0,0.24,0.73), smoothstep(0.16, 0.0, d)*0.7);
-        col += vec3(0.0,0.94,1.0) * smoothstep(0.012, 0.0, d);
+        col = mix(col, vec3(0.0,0.76,0.66), smoothstep(0.16, 0.0, d)*0.7);
+        col += vec3(0.22,1.0,0.53) * smoothstep(0.012, 0.0, d);
         float pts = smoothstep(0.03,0.02,length(p-A)) + smoothstep(0.03,0.02,length(p-C)) + smoothstep(0.03,0.02,length(p-B));
-        col += vec3(0.72,1.0,0.24)*pts;
+        col += vec3(0.84,1.0,0.29)*pts;
         gl_FragColor = vec4(col,1.0);
       }`,
     // grid of tenant cells lighting up (backend project)
@@ -102,7 +115,7 @@
         float on = step(0.72, hash(id + floor(u_time*1.5)));
         float box = step(0.12, f.x)*step(f.x,0.88)*step(0.15,f.y)*step(f.y,0.85);
         vec3 col = vec3(0.04,0.05,0.09);
-        col += box * mix(vec3(0.08,0.1,0.16), mix(vec3(0.0,0.94,1.0), vec3(1.0,0.24,0.73), hash(id)), on) * 0.9;
+        col += box * mix(vec3(0.08,0.1,0.16), mix(vec3(0.22,1.0,0.53), vec3(0.0,0.76,0.66), hash(id)), on) * 0.9;
         gl_FragColor = vec4(col,1.0);
       }`
   };
